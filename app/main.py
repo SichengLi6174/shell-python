@@ -9,11 +9,16 @@ def main():
     # main()
 
     # Wait for user input
+    valid_commands = ["exit", "echo"]
     while True:
         command = input("$ ")
-        if command == "exit":
+        command_args = command.split()
+        if command is not None and command_args[0] not in valid_commands:
+            print(f"{command}: command not found")
+        elif command == "exit":
             break
-        print(f"{command}: command not found")
+        elif command_args[0] == "echo":
+            print(f"{" ".join(command_args[1:])}")
 
 
 if __name__ == "__main__":
