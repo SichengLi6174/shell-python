@@ -38,7 +38,7 @@ def main():
             print(f"{" ".join(args)}")
         elif command == "type":
             if args in valid_commands:
-                print(f"{args} is a shell built-in")
+                print(f"{args} is a shell builtin")
             else:
                 print(f"{args}: command not found")
 
