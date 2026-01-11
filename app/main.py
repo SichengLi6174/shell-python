@@ -40,7 +40,7 @@ def main():
             if args in valid_commands:
                 print(f"{args} is a shell builtin")
             else:
-                print(f"{args}: command not found")
+                print(f"{args}: not found")
 
 
 if __name__ == "__main__":
