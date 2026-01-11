@@ -1,15 +1,29 @@
-import sys
+# This seems like a good solution from example codes
+# import sys
 
+# BUILTINS = {
+#     "exit": lambda code=0, *_: sys.exit(int(code)),
+#     "echo": lambda *args: print(" ".join(args)),
+# }
+#
+#
+# def main():
+#     while True:
+#         sys.stdout.write("$ ")
+#         sys.stdout.flush()
+#
+#         usr_input = input().split()
+#         cmd = usr_input[0]
+#         args = usr_input[1:]
+#         if cmd in BUILTINS:
+#             BUILTINS[cmd](*args)
+#         else:
+#             print(f"{cmd}: command not found")
 
+# Not a fan of elifs tho
 def main():
-    # 3rd Stage exmaple code (Repl loop only printing command not found)
-    # sys.stdout.write("$ ")
-    # command = input()
-    # sys.stdout.write(f"{command}: command not found\n")
-    # main()
-
     # Wait for user input
-    valid_commands = ["exit", "echo"]
+    valid_commands = ["exit", "echo", "type"]
     while True:
         command_args = input("$ ").split()
         command = command_args[0]
@@ -20,6 +34,11 @@ def main():
             break
         elif command == "echo":
             print(f"{" ".join(args)}")
+        elif command == "type":
+            if args in valid_commands:
+                print(f"{args[0]} is a shell built-in")
+            else:
+                print(f"{args}: command not found")
 
 
 if __name__ == "__main__":
