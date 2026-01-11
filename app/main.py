@@ -28,6 +28,8 @@ def main():
         command_args = input("$ ").split()
         command = command_args[0]
         args = command_args[1:]
+        if len(args) == 1:
+            args = args[0]
         if command is not None and command not in valid_commands:
             print(f"{command}: command not found")
         elif command == "exit":
@@ -36,7 +38,7 @@ def main():
             print(f"{" ".join(args)}")
         elif command == "type":
             if args in valid_commands:
-                print(f"{args[0]} is a shell built-in")
+                print(f"{args} is a shell built-in")
             else:
                 print(f"{args}: command not found")
 
