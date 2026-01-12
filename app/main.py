@@ -1,7 +1,12 @@
+import os
+
 # This seems like a good solution from example codes
 # import sys
 
 # BUILTINS = {
+#     "type": lambda x: print(
+#         f"{x} is a shell builtin" if x in BUILTINS else f"{x}: not found"
+#     ),
 #     "exit": lambda code=0, *_: sys.exit(int(code)),
 #     "echo": lambda *args: print(" ".join(args)),
 # }
@@ -39,8 +44,11 @@ def main():
         elif command == "type":
             if args in valid_commands:
                 print(f"{args} is a shell builtin")
+            elif args in os.environ:
+                print(f"{args} is {os.environ[args]}")
             else:
                 print(f"{args}: not found")
+
 
 
 if __name__ == "__main__":
