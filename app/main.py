@@ -1,4 +1,5 @@
 import os
+import shutil
 
 # This seems like a good solution from example codes
 # import sys
@@ -44,8 +45,10 @@ def main():
         elif command == "type":
             if args in valid_commands:
                 print(f"{args} is a shell builtin")
-            elif args in os.environ:
-                print(f"{args} is {os.environ[args]}")
+            # elif args in os.environ:
+            #         print(f"{args} is {os.environ[args]}")
+            elif (path := shutil.which(args)) is not None:
+                print(f"{args} is {path}")
             else:
                 print(f"{args}: not found")
 
