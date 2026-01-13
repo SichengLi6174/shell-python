@@ -38,7 +38,7 @@ def main():
         if command is not None and command not in valid_commands:
             path = shutil.which(command)
             if path:
-                subprocess.run([path, *args])
+                subprocess.run([command, *args])
             else:
                 print(f"{command}: command not found")
         elif command == "exit":
