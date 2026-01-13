@@ -35,12 +35,11 @@ def main():
         command_args = input("$ ").split()
         command = command_args[0]
         args = command_args[1:]
-        if len(args) == 1:
-            args = args[0]
         if command is not None and command not in valid_commands:
-            path = shutil.which(command)
-            if path:
-                subprocess.run([path, *args])
+            # path = shutil.which(command)
+            # if path:
+            #     subprocess.run([path, *args])
+            # else:
             print(f"{command}: command not found")
         elif command == "exit":
             break
@@ -54,8 +53,8 @@ def main():
             #         print(f"{args} is {os.environ[args]}")
             # shutil.which searches for executable files in PATH
             # This is exactly what we want
-            elif (path := shutil.which(args)) is not None:
-                print(f"{args} is {path}")
+            elif (path := shutil.which(args[0])) is not None and len(args) == 1:
+                print(f"{args[0]} is {path}")
             else:
                 print(f"{args}: not found")
 
