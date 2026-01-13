@@ -45,8 +45,11 @@ def main():
         elif command == "type":
             if args in valid_commands:
                 print(f"{args} is a shell builtin")
+            # os.eviron is a dictionary of environment variables
             # elif args in os.environ:
             #         print(f"{args} is {os.environ[args]}")
+            # shutil.which searches for executable files in PATH
+            # This is exactly what we want
             elif (path := shutil.which(args)) is not None:
                 print(f"{args} is {path}")
             else:
