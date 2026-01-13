@@ -61,6 +61,9 @@ def main():
             print(os.getcwd())
         elif command == "cd":
             # Check if the directory exists
+            home = os.getenv("HOME")
+            if args[0] == "~":
+                os.chdir(home)
             if os.path.isdir(args[0]):
                 os.chdir(os.path.expanduser(args[0]))
             else:
