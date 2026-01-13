@@ -36,18 +36,18 @@ def main():
         command = command_args[0]
         args = command_args[1:]
         if command is not None and command not in valid_commands:
-            # path = shutil.which(command)
-            # if path:
-            #     subprocess.run([path, *args])
-            # else:
-            print(f"{command}: command not found")
+            path = shutil.which(command)
+            if path:
+                subprocess.run([path, *args])
+            else:
+                print(f"{command}: command not found")
         elif command == "exit":
             break
         elif command == "echo":
             print(f"{" ".join(args)}")
         elif command == "type":
-            if args in valid_commands:
-                print(f"{args} is a shell builtin")
+            if args[0] in valid_commands:
+                print(f"{args[0]} is a shell builtin")
             # os.environ is a dictionary of environment variables
             # elif args in os.environ:
             #         print(f"{args} is {os.environ[args]}")
@@ -56,7 +56,7 @@ def main():
             elif (path := shutil.which(args[0])) is not None and len(args) == 1:
                 print(f"{args[0]} is {path}")
             else:
-                print(f"{args}: not found")
+                print(f"{args[0]}: not found")
 
 
 
