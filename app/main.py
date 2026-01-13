@@ -27,7 +27,7 @@ import subprocess
 #         else:
 #             print(f"{cmd}: command not found")
 
-# Not a fan of elifs tho
+# My solution
 def main():
     # Wait for user input
     valid_commands = ["exit", "echo", "type"]
