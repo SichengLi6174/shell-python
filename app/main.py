@@ -64,7 +64,7 @@ def main():
             home = os.getenv("HOME")
             if args[0] == "~":
                 os.chdir(home)
-            if os.path.isdir(args[0]):
+            elif os.path.isdir(args[0]):
                 os.chdir(os.path.expanduser(args[0]))
             else:
                 print(f"cd: /non-existing-directory: No such file or directory")
