@@ -60,7 +60,10 @@ def main():
         elif command == "pwd":
             print(os.getcwd())
         elif command == "cd":
-            os.chdir(args[0])
+            # Check if the directory exists
+            if os.path.isdir(args[0]):
+                os.chdir(args[0])
+            print(f"cd: /non-existent-directory: No such file or directory")
 
 
 
