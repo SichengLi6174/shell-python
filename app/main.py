@@ -63,8 +63,8 @@ def main():
             # Check if the directory exists
             if os.path.isdir(args[0]):
                 os.chdir(args[0])
-            # print(f"cd: /non-existent-directory: No such file or directory")
             else:
+                print(f"cd: /non-existent-directory: No such file or directory")
                 continue
 
 
