@@ -62,7 +62,7 @@ def main():
         elif command == "cd":
             # Check if the directory exists
             if os.path.isdir(args[0]):
-                os.chdir(args[0])
+                os.chdir(os.path.expanduser(args[0]))
             else:
                 print(f"cd: /non-existing-directory: No such file or directory")
                 continue
