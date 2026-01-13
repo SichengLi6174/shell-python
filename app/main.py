@@ -30,7 +30,7 @@ import subprocess
 # My solution
 def main():
     # Wait for user input
-    valid_commands = ["exit", "echo", "type", "pwd"]
+    valid_commands = ["exit", "echo", "type", "pwd", "cd"]
     while True:
         command_args = input("$ ").split()
         command = command_args[0]
@@ -59,6 +59,8 @@ def main():
                 print(f"{args[0]}: not found")
         elif command == "pwd":
             print(os.getcwd())
+        elif command == "cd":
+            os.chdir(args[0])
 
 
 
