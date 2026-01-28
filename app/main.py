@@ -2,7 +2,7 @@ import os
 import shutil
 import subprocess
 import sys
-
+import shlex
 
 # def main():
 #     # Wait for user input
@@ -94,7 +94,8 @@ builtin_commands = {
 
 def main():
     while True:
-        command_args = input("$ ").split()
+        raw = input("$ ")
+        command_args = shlex.split(raw)
         command = command_args[0]
         args = command_args[1:]
         if command in builtin_commands:
